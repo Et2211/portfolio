@@ -18,9 +18,15 @@ interface ProjectCardProps {
   project: FeaturedProject;
   /** compact: tighter padding, no description, smaller text */
   compact?: boolean;
+  /** Widest column count of the surrounding grid, used to size the image */
+  columns?: 2 | 3;
 }
 
-export const ProjectCard = ({ project, compact = false }: ProjectCardProps) => {
+export const ProjectCard = ({
+  project,
+  compact = false,
+  columns = 3,
+}: ProjectCardProps) => {
   const shouldReduceMotion = usePrefersReducedMotion();
   const isPointer = useIsPointerDevice();
   const interactive = isPointer && !shouldReduceMotion;
@@ -72,7 +78,9 @@ export const ProjectCard = ({ project, compact = false }: ProjectCardProps) => {
               sizes={
                 compact
                   ? "(max-width: 640px) 100vw, 33vw"
-                  : "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
+                  : columns === 2
+                    ? "(max-width: 640px) 100vw, (max-width: 1320px) 50vw, 640px"
+                    : "(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
               }
             />
           </motion.div>
