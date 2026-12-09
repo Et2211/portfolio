@@ -9,6 +9,10 @@ interface PageProps {
   params: Promise<{ slug?: string[] }>;
 }
 
+// The page can't render anything until it knows the URL, so a navigation that
+// waits for it is expected rather than a problem to report.
+export const instant = false;
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
