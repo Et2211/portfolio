@@ -12,12 +12,19 @@ function requireEnv(name: string): string {
 const projectId = requireEnv("SANITY_PROJECT_ID");
 const dataset = requireEnv("SANITY_DATASET");
 
+// Set SANITY_PREVIEW_DRAFTS=true (with SANITY_API_TOKEN) to read unpublished
+// drafts instead of published content, for previewing changes before they go
+// live. Off by default, so production and previews of a pull request show
+// only what is published.
+const previewDrafts = process.env.SANITY_PREVIEW_DRAFTS === "true";
+
 export const sanityClient = createClient({
   projectId,
   dataset,
-  apiVersion: "2023-01-01",
+  apiVersion: previewDrafts ? "2025-02-19" : "2023-01-01",
   useCdn: false,
   token: process.env.SANITY_API_TOKEN,
+  ...(previewDrafts && { perspective: "drafts" as const }),
 });
 
 const builder = createImageUrlBuilder({ projectId, dataset });
