@@ -101,9 +101,11 @@ const Ring = ({
 /**
  * Projects are a deck of cards: the one in the spotlight is in front, the
  * others sit behind it with their titles showing. When its time is up (a ring
- * fills) the deck moves on and the next card comes forward. Pauses on hover or
- * focus, when scrolled out of view or the tab is hidden, and via a button; it
- * does not advance by itself, or tilt, with reduced motion.
+ * fills) the deck moves on and the next card comes forward. The timer starts
+ * when the section loads and is not affected by the pointer, clicks or
+ * scrolling; only the pause button and a hidden tab stop it. Choosing a
+ * project gives it a full turn. With reduced motion it does not advance by
+ * itself, or tilt.
  */
 export const ProjectShowcase = ({
   heading,
@@ -118,8 +120,6 @@ export const ProjectShowcase = ({
   // Bumped to restart the ring when the person picks a project by hand.
   const [run, setRun] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
   const [inView, setInView] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
 
@@ -149,10 +149,10 @@ export const ProjectShowcase = ({
 
   const total = projects.length;
   const autoplay = !reducedMotion && total > 1;
-  const running =
-    autoplay && !userPaused && !hovered && !focused && inView && !tabHidden;
-  // Videos keep playing while the timer waits on a hover or focus, but stop
-  // when paused, scrolled away or the tab is hidden.
+  // The timer starts when the section loads and keeps going whatever the
+  // pointer or clicks do. Only the pause button and a hidden tab stop it.
+  const running = autoplay && !userPaused && !tabHidden;
+  // Videos also stop when scrolled out of view, to save work.
   const videosPlaying = !reducedMotion && !userPaused && inView && !tabHidden;
   const secondsFor = (index: number) =>
     projects[index].spotlightSeconds ?? defaultSeconds ?? DEFAULT_SECONDS;
@@ -189,16 +189,8 @@ export const ProjectShowcase = ({
         role="region"
         aria-roledescription="carousel"
         aria-label="Projects"
-        onPointerEnter={(event) =>
-          event.pointerType === "mouse" && setHovered(true)
-        }
         onPointerMove={tilt}
-        onPointerLeave={() => {
-          setHovered(false);
-          resetTilt();
-        }}
-        onFocusCapture={() => setFocused(true)}
-        onBlurCapture={() => setFocused(false)}
+        onPointerLeave={resetTilt}
       >
         {/* The deck. Room above it is for the cards behind. */}
         <div
