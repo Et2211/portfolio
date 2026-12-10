@@ -1082,6 +1082,13 @@ export type ProjectShowcase = {
   defaultSeconds?: number;
 
   /**
+   * Where the other projects sit — `string`
+   *
+   * The projects not in the spotlight sit behind it like a deck of cards.
+   */
+  stackDirection?: "side" | "top";
+
+  /**
    * Projects — `array`
    *
    * Shown one at a time, in order. A video, if set, plays in place of the screenshot (the screenshot is its poster).
