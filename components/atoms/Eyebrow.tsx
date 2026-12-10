@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-/** Small uppercase label above a group of content. */
+/** Small uppercase mono label above a group of content. */
 export const Eyebrow = ({
   children,
   className,
@@ -12,7 +12,7 @@ export const Eyebrow = ({
 }) => (
   <p
     className={cn(
-      "text-xs font-semibold tracking-widest text-zinc-500 uppercase dark:text-zinc-400",
+      "font-mono text-xs tracking-wider text-muted-foreground uppercase",
       className,
     )}
   >

@@ -15,12 +15,13 @@ npm install
 npm run dev                  # http://localhost:3000
 ```
 
-| Variable            | Purpose                                                     |
-| ------------------- | ----------------------------------------------------------- |
-| `SANITY_PROJECT_ID` | Sanity project                                              |
-| `SANITY_DATASET`    | Sanity dataset, e.g. `production`                           |
-| `SANITY_API_TOKEN`  | Optional; only needed for private datasets                  |
-| `REVALIDATE_SECRET` | Shared with the Sanity webhook that calls `/api/revalidate` |
+| Variable                | Purpose                                                     |
+| ----------------------- | ----------------------------------------------------------- |
+| `SANITY_PROJECT_ID`     | Sanity project                                              |
+| `SANITY_DATASET`        | Sanity dataset, e.g. `production`                           |
+| `SANITY_API_TOKEN`      | Optional; only needed for private datasets                  |
+| `SANITY_PREVIEW_DRAFTS` | Optional; `true` shows unpublished drafts (needs a token)   |
+| `REVALIDATE_SECRET`     | Shared with the Sanity webhook that calls `/api/revalidate` |
 
 The Sanity Studio lives in a sibling repo, `../studio-portfolio`.
 `npm run dev:all` runs the site and the Studio together.

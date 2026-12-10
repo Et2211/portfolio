@@ -33,11 +33,16 @@ export default async function CmsPage({ params }: PageProps) {
     notFound();
   }
 
+  // A hero that carries the name is the page's headline, so the page heading
+  // would repeat it.
+  const firstBlock = page.pageComponents?.[0]?.component?.[0];
+  const heroHasName = firstBlock?._type === "heroPanel" && !!firstBlock.name;
+
   return (
-    <div className="min-h-screen bg-white dark:bg-black">
-      <main className="container mx-auto py-4">
-        {page.heading && (
-          <h1 className="mb-8 text-3xl font-bold text-black sm:text-4xl dark:text-white">
+    <div className="min-h-screen bg-background">
+      <main className="container mx-auto pt-10 pb-6">
+        {page.heading && !heroHasName && (
+          <h1 className="mb-10 text-center text-4xl font-semibold tracking-tight text-foreground sm:text-5xl md:text-left">
             {page.heading}
           </h1>
         )}

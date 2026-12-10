@@ -2,7 +2,7 @@ import Link from "next/link";
 import React from "react";
 
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { getNavigation } from "@/lib/content";
+import { getCvUrl, getNavigation } from "@/lib/content";
 import type { NavSection } from "@/lib/content";
 
 import { DropdownMenu } from "./DropdownMenu";
@@ -22,14 +22,15 @@ const loadNavigation = async (): Promise<NavSection[]> => {
 
 export const Navbar = async (): Promise<React.ReactElement> => {
   const sections = await loadNavigation();
+  const cvUrl = await getCvUrl().catch(() => null);
   return (
-    <nav className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-black">
+    <nav className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo/Brand */}
           <Link
             href="/"
-            className="text-xl font-bold text-black transition-colors hover:text-zinc-600 dark:text-white dark:hover:text-zinc-300"
+            className="text-base font-semibold tracking-tight text-foreground transition-colors hover:text-muted-foreground"
           >
             Etienne Sharkey
           </Link>
@@ -43,6 +44,17 @@ export const Navbar = async (): Promise<React.ReactElement> => {
                 items={section.links}
               />
             ))}
+            {cvUrl && (
+              <a
+                href={cvUrl}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mx-1 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
+              >
+                Download CV
+              </a>
+            )}
             <ThemeToggle />
           </div>
 

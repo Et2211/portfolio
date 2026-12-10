@@ -8,12 +8,8 @@ export const ScrollProgressBar = () => {
 
   return (
     <motion.div
-      className="fixed top-0 right-0 left-0 z-50 h-[3px] origin-left"
-      style={{
-        scaleX: scrollYProgress,
-        background:
-          "linear-gradient(90deg, var(--accent-vivid) 0%, var(--accent-vivid-2) 60%, oklch(0.75 0.18 150) 100%)",
-      }}
+      className="fixed top-0 right-0 left-0 z-50 h-0.5 origin-left bg-accent-vivid"
+      style={{ scaleX: scrollYProgress }}
     />
   );
 };

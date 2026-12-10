@@ -14,10 +14,10 @@ export const FeaturedProjects = ({
   const columns = projects.length === 2 || projects.length === 4 ? 2 : 3;
 
   return (
-    <section className="py-4">
+    <section>
       {heading && <SectionHeading>{heading}</SectionHeading>}
       <div
-        className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}
+        className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}
       >
         {projects.map((project, idx) => (
           <ProjectCard

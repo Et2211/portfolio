@@ -276,6 +276,13 @@ export type DynamicComponent = {
     | SanityKeyed<ProjectSpotlight>
     | SanityKeyed<ProjectBento>
     | SanityKeyed<CvDownload>
+    | SanityKeyed<ProjectShowcase>
+    | SanityKeyed<PhotoCards>
+    | SanityKeyed<StrengthsSection>
+    | SanityKeyed<ExperienceList>
+    | SanityKeyed<SkillGroups>
+    | SanityKeyed<TextSection>
+    | SanityKeyed<NumberedSteps>
   >;
 };
 
@@ -434,6 +441,27 @@ export type ArchEdge = {
 export type HeroPanel = {
   _type: "heroPanel";
   /**
+   * Name — `string`
+   *
+   * Shown as the page headline. When set, the page heading above the hero is hidden.
+   */
+  name?: string;
+
+  /**
+   * Eyebrow — `string`
+   *
+   * Small label above the name, e.g. "Senior Software Engineer · Bristol, UK".
+   */
+  eyebrow?: string;
+
+  /**
+   * Availability Note — `string`
+   *
+   * Optional status chip, e.g. "Open to new opportunities". Leave blank to hide it.
+   */
+  availability?: string;
+
+  /**
    * Role / Title — `string`
    *
    * e.g. "Senior Software Engineer"
@@ -479,6 +507,27 @@ export type HeroPanel = {
    * Relative path or absolute URL the CTA button links to.
    */
   ctaUrl?: string;
+
+  /**
+   * Second Button Label — `string`
+   *
+   * Optional second button, e.g. "Download CV".
+   */
+  secondaryCtaLabel?: string;
+
+  /**
+   * Second Button URL — `string`
+   *
+   * Leave blank to use the CV file from the footer.
+   */
+  secondaryCtaUrl?: string;
+
+  /**
+   * Meta Line — `string`
+   *
+   * Small line under the buttons, e.g. "Over 8 years across defence, digital health and ecommerce".
+   */
+  meta?: string;
 };
 
 export type SkillsBar = {
@@ -635,6 +684,27 @@ export type FeaturedProject = {
    *
    */
   githubUrl?: string;
+
+  /**
+   * Demo Video — `file`
+   *
+   * A short silent loop of the app (a few MB at most). Used by the Project Showcase; the screenshot is its poster.
+   */
+  video?: { _type: "file"; asset: SanityReference<any> };
+
+  /**
+   * Spotlight Seconds — `number`
+   *
+   * Overrides the showcase default for this project. Leave blank to use the default.
+   */
+  spotlightSeconds?: number;
+
+  /**
+   * Featured Visual — `string`
+   *
+   * Only used when this is the featured (first) project in a Project Bento.
+   */
+  visual?: "image" | "trackMap";
 
   /**
    * More Info URL — `string`
@@ -994,6 +1064,358 @@ export type CvDownload = {
    * Upload a PDF of your CV.
    */
   file?: { _type: "file"; asset: SanityReference<any> };
+};
+
+export type ProjectShowcase = {
+  _type: "projectShowcase";
+  /**
+   * Heading — `string`
+   *
+   *
+   */
+  heading?: string;
+
+  /**
+   * Seconds per project — `number`
+   *
+   * How long each project stays in the spotlight before the next one. A project can override this.
+   */
+  defaultSeconds?: number;
+
+  /**
+   * Where the other projects sit — `string`
+   *
+   * The projects not in the spotlight sit behind it like a deck of cards.
+   */
+  stackDirection?: "side" | "top";
+
+  /**
+   * Projects — `array`
+   *
+   * Shown one at a time, in order. A video, if set, plays in place of the screenshot (the screenshot is its poster).
+   */
+  projects?: Array<SanityKeyed<FeaturedProject>>;
+};
+
+export type PhotoCards = {
+  _type: "photoCards";
+  /**
+   * Eyebrow — `string`
+   *
+   *
+   */
+  eyebrow?: string;
+
+  /**
+   * Heading — `string`
+   *
+   *
+   */
+  heading?: string;
+
+  /**
+   * Intro — `text`
+   *
+   *
+   */
+  intro?: string;
+
+  /**
+   * Cards — `array`
+   *
+   * Works best with four.
+   */
+  items?: Array<SanityKeyed<PhotoCardItem>>;
+};
+
+export type PhotoCardItem = {
+  _type: "photoCardItem";
+  /**
+   * Photo — `image`
+   *
+   *
+   */
+  image?: {
+    _type: "image";
+    asset: SanityReference<SanityImageAsset>;
+    crop?: SanityImageCrop;
+    hotspot?: SanityImageHotspot;
+  };
+
+  /**
+   * Title — `string`
+   *
+   *
+   */
+  title?: string;
+
+  /**
+   * Description — `text`
+   *
+   *
+   */
+  description?: string;
+};
+
+export type StrengthsSection = {
+  _type: "strengthsSection";
+  /**
+   * Eyebrow — `string`
+   *
+   * Small label above the heading, e.g. "Strengths".
+   */
+  eyebrow?: string;
+
+  /**
+   * Heading — `string`
+   *
+   *
+   */
+  heading?: string;
+
+  /**
+   * Strengths — `array`
+   *
+   * Works best with four.
+   */
+  items?: Array<SanityKeyed<StrengthItem>>;
+
+  /**
+   * Link Label — `string`
+   *
+   *
+   */
+  linkLabel?: string;
+
+  /**
+   * Link URL — `string`
+   *
+   *
+   */
+  linkUrl?: string;
+};
+
+export type StrengthItem = {
+  _type: "strengthItem";
+  /**
+   * Icon — `string`
+   *
+   *
+   */
+  icon?: "users" | "sparkles" | "layers" | "activity" | "shield" | "rocket";
+
+  /**
+   * Title — `string`
+   *
+   *
+   */
+  title?: string;
+
+  /**
+   * Description — `text`
+   *
+   *
+   */
+  description?: string;
+};
+
+export type ExperienceList = {
+  _type: "experienceList";
+  /**
+   * Eyebrow — `string`
+   *
+   *
+   */
+  eyebrow?: string;
+
+  /**
+   * Heading — `string`
+   *
+   *
+   */
+  heading?: string;
+
+  /**
+   * Intro — `text`
+   *
+   *
+   */
+  intro?: string;
+
+  /**
+   * Layout — `string`
+   *
+   *
+   */
+  variant?: "compact" | "detailed";
+
+  /**
+   * Items — `array`
+   *
+   *
+   */
+  items?: Array<SanityKeyed<ExperienceItem>>;
+
+  /**
+   * Link Label — `string`
+   *
+   *
+   */
+  linkLabel?: string;
+
+  /**
+   * Link URL — `string`
+   *
+   *
+   */
+  linkUrl?: string;
+};
+
+export type ExperienceItem = {
+  _type: "experienceItem";
+  /**
+   * Company — `string`
+   *
+   *
+   */
+  company?: string;
+
+  /**
+   * Period — `string`
+   *
+   * e.g. "Jun 2023 to present".
+   */
+  period?: string;
+
+  /**
+   * Roles — `array`
+   *
+   * One line per role, e.g. "Senior Software Engineer, Aug 2026 to present".
+   */
+  roles?: Array<SanityKeyed<string>>;
+
+  /**
+   * Summary — `text`
+   *
+   *
+   */
+  summary?: string;
+
+  /**
+   * Highlights — `array`
+   *
+   * Shown on the detailed layout only.
+   */
+  highlights?: Array<SanityKeyed<ExperienceHighlight>>;
+
+  /**
+   * Tech — `string`
+   *
+   * A single line of technologies.
+   */
+  tech?: string;
+};
+
+export type ExperienceHighlight = {
+  _type: "experienceHighlight";
+  /**
+   * Label — `string`
+   *
+   * Short lead-in, e.g. "Platform rebuild".
+   */
+  label?: string;
+
+  /**
+   * Text — `text`
+   *
+   *
+   */
+  text?: string;
+};
+
+export type SkillGroups = {
+  _type: "skillGroups";
+  /**
+   * Heading — `string`
+   *
+   * For identifying this block in the CMS.
+   */
+  heading?: string;
+
+  /**
+   * Groups — `array`
+   *
+   *
+   */
+  groups?: Array<SanityKeyed<SkillGroup>>;
+};
+
+export type SkillGroup = {
+  _type: "skillGroup";
+  /**
+   * Label — `string`
+   *
+   * e.g. "Languages and frameworks".
+   */
+  label?: string;
+
+  /**
+   * Skills — `array`
+   *
+   *
+   */
+  items?: Array<SanityKeyed<string>>;
+};
+
+export type TextSection = {
+  _type: "textSection";
+  /**
+   * Eyebrow — `string`
+   *
+   * Small label shown beside the text.
+   */
+  eyebrow?: string;
+
+  /**
+   * Body — `array`
+   *
+   *
+   */
+  body?: Array<SanityKeyed<SanityBlock>>;
+};
+
+export type NumberedSteps = {
+  _type: "numberedSteps";
+  /**
+   * Eyebrow — `string`
+   *
+   * Small label shown beside the steps.
+   */
+  eyebrow?: string;
+
+  /**
+   * Steps — `array`
+   *
+   *
+   */
+  items?: Array<SanityKeyed<StepItem>>;
+};
+
+export type StepItem = {
+  _type: "stepItem";
+  /**
+   * Title — `string`
+   *
+   *
+   */
+  title?: string;
+
+  /**
+   * Description — `text`
+   *
+   *
+   */
+  description?: string;
 };
 
 export type Documents = Navigation | Page | Footer;

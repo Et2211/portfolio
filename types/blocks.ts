@@ -17,7 +17,10 @@ export type Resolved<T> = WithBuiltImages<T> & { _key?: string };
 export type TimelineItemData = Resolved<Sanity.TimelineItem>;
 export type SkillItem = Resolved<Sanity.SkillItem>;
 export type SkillGlobeItem = Resolved<Sanity.SkillGlobeItem>;
-export type FeaturedProject = Resolved<Sanity.FeaturedProject>;
+/** `videoUrl` is projected by the GROQ query (`"videoUrl": video.asset->url`). */
+export type FeaturedProject = Resolved<Sanity.FeaturedProject> & {
+  videoUrl?: string | null;
+};
 export type StatItem = Resolved<Sanity.StatItem>;
 export type AboutLink = Resolved<Sanity.AboutLink>;
 export type TestimonialItem = Resolved<Sanity.TestimonialItem>;
@@ -31,8 +34,7 @@ export type TimelineBlock = Resolved<Sanity.Timeline>;
 export type ImageWithDescriptionBlock = Resolved<Sanity.ImageWithDescription>;
 export type CarouselBlock = Resolved<Sanity.Carousel>;
 export type SystemArchitectureBlock = Resolved<Sanity.SystemArchitecture>;
-/** `name` is rendered when present but isn't in the Studio schema yet. */
-export type HeroPanelBlock = Resolved<Sanity.HeroPanel> & { name?: string };
+export type HeroPanelBlock = Resolved<Sanity.HeroPanel>;
 export type SkillsBarBlock = Resolved<Sanity.SkillsBar>;
 export type SkillsGlobeBlock = Resolved<Sanity.SkillsGlobe>;
 export type FeaturedProjectsBlock = Resolved<Sanity.FeaturedProjects>;
@@ -49,6 +51,16 @@ export type CtaButtonBlock = Resolved<Sanity.CtaButton>;
 export type CvDownloadBlock = Resolved<Sanity.CvDownload> & {
   fileUrl?: string | null;
 };
+export type ProjectShowcaseBlock = Omit<
+  Resolved<Sanity.ProjectShowcase>,
+  "projects"
+> & { projects?: FeaturedProject[] };
+export type PhotoCardsBlock = Resolved<Sanity.PhotoCards>;
+export type StrengthsSectionBlock = Resolved<Sanity.StrengthsSection>;
+export type ExperienceListBlock = Resolved<Sanity.ExperienceList>;
+export type SkillGroupsBlock = Resolved<Sanity.SkillGroups>;
+export type TextSectionBlock = Resolved<Sanity.TextSection>;
+export type NumberedStepsBlock = Resolved<Sanity.NumberedSteps>;
 export type GridLayoutBlock = Omit<Resolved<Sanity.GridLayout>, "items"> & {
   items?: DynamicComponentWithBuiltUrls[];
 };
@@ -72,6 +84,13 @@ export type DynamicComponentBlock =
   | FeatureAccordionBlock
   | CtaButtonBlock
   | CvDownloadBlock
+  | ProjectShowcaseBlock
+  | PhotoCardsBlock
+  | StrengthsSectionBlock
+  | ExperienceListBlock
+  | SkillGroupsBlock
+  | TextSectionBlock
+  | NumberedStepsBlock
   | GridLayoutBlock;
 
 /** A page-builder section: one block (enforced by Studio validation). */
