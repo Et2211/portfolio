@@ -21,7 +21,7 @@ export const ExperienceList = ({
     <section>
       {heading && <SectionHeading eyebrow={eyebrow}>{heading}</SectionHeading>}
       {intro && (
-        <p className="-mt-4 mb-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        <p className="-mt-4 mb-8 max-w-2xl text-center text-lg leading-relaxed text-muted-foreground md:text-left">
           {intro}
         </p>
       )}
@@ -29,7 +29,7 @@ export const ExperienceList = ({
         {items.map((item, idx) => (
           <div
             key={item._key ?? idx}
-            className={`grid gap-4 border-t border-border md:grid-cols-[240px_1fr] md:gap-12 ${detailed ? "py-10" : "py-7"}`}
+            className={`grid gap-4 border-t border-border text-center md:grid-cols-[240px_1fr] md:gap-12 md:text-left ${detailed ? "py-10" : "py-7"}`}
           >
             <div className="flex flex-col gap-1">
               {item.company && (
@@ -41,7 +41,7 @@ export const ExperienceList = ({
                 <p className="text-sm text-muted-foreground">{item.period}</p>
               )}
               {detailed && item.roles && item.roles.length > 0 && (
-                <ul className="mt-3 flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground">
+                <ul className="mt-3 flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground md:text-left">
                   {item.roles.map((role, roleIdx) => (
                     <li key={roleIdx}>{role}</li>
                   ))}
@@ -60,7 +60,7 @@ export const ExperienceList = ({
                 </p>
               )}
               {detailed && item.highlights && item.highlights.length > 0 && (
-                <ul className="flex list-disc flex-col gap-3.5 pl-5 text-base leading-relaxed text-foreground marker:text-muted-foreground">
+                <ul className="flex list-disc flex-col gap-3.5 pl-5 text-left text-base leading-relaxed text-foreground marker:text-muted-foreground">
                   {item.highlights.map((highlight, hIdx) => (
                     <li key={highlight._key ?? hIdx}>
                       {highlight.label && (
@@ -83,7 +83,7 @@ export const ExperienceList = ({
         ))}
       </div>
       {linkLabel && linkUrl && (
-        <div className="mt-8">
+        <div className="mt-8 text-center md:text-left">
           <AppLink href={linkUrl} variant="text">
             {linkLabel}
           </AppLink>

@@ -43,7 +43,7 @@ export const StrengthsSection = ({
           return (
             <SpotlightCard
               key={item._key ?? idx}
-              className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-7"
+              className="flex flex-col items-center gap-4 rounded-2xl border border-border bg-card p-7 text-center md:items-start md:text-left"
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border text-accent-vivid">
                 <Icon className="h-[22px] w-[22px]" aria-hidden="true" />
@@ -63,7 +63,7 @@ export const StrengthsSection = ({
         })}
       </div>
       {linkLabel && linkUrl && (
-        <div className="mt-8">
+        <div className="mt-8 text-center md:text-left">
           <AppLink href={linkUrl} variant="text">
             {linkLabel}
           </AppLink>

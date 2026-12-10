@@ -17,14 +17,6 @@ const DEFAULT_SECONDS = 8;
 const RING_RADIUS = 16;
 /** How many cards show behind the front one. */
 const MAX_BEHIND = 3;
-/** Stacked above: how far each card behind rises (px) and recedes (px). */
-const PEEK_Y = 28;
-const PEEK_Z = 70;
-/** Stacked to the side: how far each card behind shifts (% of its width) and recedes (px). */
-const SIDE_X_PERCENT = 8;
-const SIDE_Z = 90;
-/** Room kept beside the front card for the others, per card behind (% of the width). */
-const SIDE_ROOM_PERCENT = 3.7;
 /** Strongest pointer tilt, in degrees. */
 const TILT_Y = 3;
 const TILT_X = 2;
@@ -157,6 +149,8 @@ export const ProjectShowcase = ({
   const secondsFor = (index: number) =>
     projects[index].spotlightSeconds ?? defaultSeconds ?? DEFAULT_SECONDS;
   const behind = Math.min(total - 1, MAX_BEHIND);
+  // "side" puts the cards beside the front one from tablet width up; on a phone
+  // (and for "top") they sit above it.
   const side = stackDirection !== "top";
 
   const go = (index: number) => {
@@ -194,19 +188,9 @@ export const ProjectShowcase = ({
       >
         {/* The deck. Room above it is for the cards behind. */}
         <div
-          style={
-            side
-              ? {
-                  paddingRight: `${behind * SIDE_ROOM_PERCENT}%`,
-                  perspective: "1800px",
-                  perspectiveOrigin: "0% 50%",
-                }
-              : {
-                  paddingTop: behind * PEEK_Y + 4,
-                  perspective: "1800px",
-                  perspectiveOrigin: "50% 0%",
-                }
-          }
+          className="deck"
+          data-stack={side ? "side" : "top"}
+          style={{ "--behind": behind } as CSSProperties}
         >
           <div
             ref={tiltRef}
@@ -229,20 +213,20 @@ export const ProjectShowcase = ({
                   role="group"
                   aria-roledescription="slide"
                   aria-label={`${index + 1} of ${total}`}
-                  className="relative col-start-1 row-start-1 flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0e1116] text-zinc-100 will-change-transform"
-                  style={{
-                    zIndex: total - position,
-                    opacity: visible ? 1 : 0,
-                    pointerEvents: visible ? undefined : "none",
-                    transform: side
-                      ? `translate3d(${depth * SIDE_X_PERCENT}%, 0, ${-depth * SIDE_Z}px)`
-                      : `translate3d(0, ${-depth * PEEK_Y}px, ${-depth * PEEK_Z}px)`,
-                    transition:
-                      "transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease",
-                    boxShadow: isFront
-                      ? "0 40px 80px -30px rgb(0 0 0 / 0.55)"
-                      : "0 20px 40px -20px rgb(0 0 0 / 0.5)",
-                  }}
+                  className="deck-card relative col-start-1 row-start-1 flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0e1116] text-zinc-100 will-change-transform"
+                  style={
+                    {
+                      "--depth": depth,
+                      zIndex: total - position,
+                      opacity: visible ? 1 : 0,
+                      pointerEvents: visible ? undefined : "none",
+                      transition:
+                        "transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease",
+                      boxShadow: isFront
+                        ? "0 40px 80px -30px rgb(0 0 0 / 0.55)"
+                        : "0 20px 40px -20px rgb(0 0 0 / 0.5)",
+                    } as CSSProperties
+                  }
                 >
                   {/* Title bar: the strip that shows on cards behind. */}
                   {isFront ? (
@@ -255,14 +239,12 @@ export const ProjectShowcase = ({
                         {String(total).padStart(2, "0")}
                       </span>
                     </div>
-                  ) : side ? (
-                    <div className="h-8 flex-shrink-0 border-b border-white/10" />
                   ) : (
                     <button
                       type="button"
                       onClick={() => go(index)}
                       aria-label={`Show ${label}`}
-                      tabIndex={visible ? 0 : -1}
+                      tabIndex={visible && !side ? 0 : -1}
                       className="flex h-8 flex-shrink-0 items-center justify-between border-b border-white/10 px-5 text-left font-mono text-xs text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#9aa3ff]"
                     >
                       <span>
@@ -276,7 +258,7 @@ export const ProjectShowcase = ({
                     aria-hidden={!isFront}
                     className="grid flex-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
                   >
-                    <div className="flex flex-col justify-center gap-5 p-8 lg:p-12">
+                    <div className="flex flex-col items-center justify-center gap-5 p-8 text-center lg:items-start lg:p-12 lg:text-left">
                       {project.title && (
                         <h3 className="text-3xl font-semibold tracking-tight">
                           {project.title}
@@ -288,13 +270,18 @@ export const ProjectShowcase = ({
                             <PortableText value={project.description} />
                           </div>
                         )}
-                      <TagList tags={project.tags} onDark limit={5} />
+                      <TagList
+                        tags={project.tags}
+                        onDark
+                        limit={5}
+                        className="justify-center lg:justify-start"
+                      />
                       <ProjectLinks
                         liveUrl={project.liveUrl}
                         githubUrl={project.githubUrl}
                         moreInfoUrl={project.moreInfoUrl}
                         onDark
-                        className="mt-2"
+                        className="mt-2 justify-center lg:justify-start"
                       />
                     </div>
                     <div className="flex items-center bg-[#141821] p-5 lg:p-8">
@@ -313,7 +300,7 @@ export const ProjectShowcase = ({
                       type="button"
                       onClick={() => go(index)}
                       aria-label={`Show ${label}`}
-                      className="absolute inset-y-0 right-0 z-10 flex w-[3.2%] min-w-5 items-center justify-center overflow-hidden font-mono text-[11px] whitespace-nowrap text-zinc-300 transition-colors [writing-mode:vertical-rl] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#9aa3ff]"
+                      className="absolute inset-y-0 right-0 z-10 hidden w-[3.2%] min-w-5 items-center justify-center overflow-hidden font-mono text-[11px] whitespace-nowrap text-zinc-300 transition-colors [writing-mode:vertical-rl] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#9aa3ff] md:flex"
                     >
                       {String(index + 1).padStart(2, "0")} · {label}
                     </button>

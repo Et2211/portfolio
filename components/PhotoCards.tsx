@@ -17,7 +17,7 @@ export const PhotoCards = ({
     <section>
       {heading && <SectionHeading eyebrow={eyebrow}>{heading}</SectionHeading>}
       {intro && (
-        <p className="-mt-4 mb-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        <p className="-mt-4 mb-8 max-w-2xl text-center text-lg leading-relaxed text-muted-foreground md:text-left">
           {intro}
         </p>
       )}
@@ -38,7 +38,7 @@ export const PhotoCards = ({
                 />
               </div>
             )}
-            <div className="flex flex-col gap-2 p-6">
+            <div className="flex flex-col gap-2 p-6 text-center md:text-left">
               {item.title && (
                 <h3 className="text-lg font-semibold tracking-tight text-foreground">
                   {item.title}

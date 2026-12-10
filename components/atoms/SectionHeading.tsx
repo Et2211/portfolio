@@ -20,8 +20,8 @@ export const SectionHeading = ({
 }: SectionHeadingProps) => (
   <div
     className={cn(
-      "mb-8 flex flex-col gap-3",
-      align === "center" && "items-center text-center",
+      "mb-8 flex flex-col items-center gap-3 text-center md:items-start md:text-left",
+      align === "center" && "md:items-center md:text-center",
       className,
     )}
   >

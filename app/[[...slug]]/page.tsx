@@ -42,7 +42,7 @@ export default async function CmsPage({ params }: PageProps) {
     <div className="min-h-screen bg-background">
       <main className="container mx-auto pt-10 pb-6">
         {page.heading && !heroHasName && (
-          <h1 className="mb-10 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mb-10 text-center text-4xl font-semibold tracking-tight text-foreground sm:text-5xl md:text-left">
             {page.heading}
           </h1>
         )}

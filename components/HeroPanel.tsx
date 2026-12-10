@@ -60,9 +60,9 @@ export const HeroPanel = async ({
 
   return (
     <section
-      className={`flex flex-col items-start gap-12 py-12 md:items-center md:gap-16 md:py-20 ${isLeft ? "md:flex-row-reverse" : "md:flex-row"}`}
+      className={`flex flex-col items-center gap-12 py-12 md:items-center md:gap-16 md:py-20 ${isLeft ? "md:flex-row-reverse" : "md:flex-row"}`}
     >
-      <div className="flex min-w-0 flex-1 flex-col items-start gap-6">
+      <div className="flex min-w-0 flex-1 flex-col items-center gap-6 text-center md:items-start md:text-left">
         {availability && (
           <p
             className="hero-enter-rise inline-flex items-center gap-2.5 rounded-full border border-border py-1.5 pr-3.5 pl-3 text-sm text-muted-foreground"
@@ -92,7 +92,7 @@ export const HeroPanel = async ({
         )}
         {((ctaLabel && ctaUrl) || secondaryUrl) && (
           <div
-            className="hero-enter-pop mt-1 flex flex-wrap gap-3"
+            className="hero-enter-pop mt-1 flex flex-wrap justify-center gap-3 md:justify-start"
             style={enterDelay(ctaMs)}
           >
             {ctaLabel && ctaUrl && (
@@ -119,7 +119,7 @@ export const HeroPanel = async ({
 
       {photo && (
         <div
-          className="hero-enter-photo w-full max-w-[280px] flex-shrink-0"
+          className="hero-enter-photo mx-auto w-full max-w-[280px] flex-shrink-0 md:mx-0"
           style={enterDelay(photoMs)}
         >
           <Image

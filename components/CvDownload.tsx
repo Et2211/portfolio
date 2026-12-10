@@ -11,7 +11,7 @@ export const CvDownload = ({
   }
 
   return (
-    <div className="flex justify-start">
+    <div className="flex justify-center md:justify-start">
       <a
         href={fileUrl}
         download

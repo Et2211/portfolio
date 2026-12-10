@@ -51,7 +51,10 @@ export const ContactSection = ({
   linkedinUrl,
 }: ContactSectionBlock) => {
   return (
-    <section id="contact" className="flex flex-col items-start gap-6 py-4">
+    <section
+      id="contact"
+      className="flex flex-col items-center gap-6 py-4 text-center md:items-start md:text-left"
+    >
       {heading && (
         <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
           {heading}
@@ -62,7 +65,7 @@ export const ContactSection = ({
           <PortableText value={intro} />
         </div>
       )}
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap justify-center gap-3 md:justify-start">
         {email && (
           <ContactLink href={`mailto:${email}`} label="Email" type="email" />
         )}

@@ -368,6 +368,36 @@
   animation: ring-fill var(--dur, 8s) linear forwards;
 }
 
+/* ── Project showcase deck ─────────────────────────── */
+/* Cards behind the front one sit above it. With data-stack="side" they sit
+   beside it instead, from tablet width up. --depth and --behind are set inline. */
+.deck {
+  padding-top: calc(var(--behind) * 28px + 4px);
+  perspective: 1800px;
+  perspective-origin: 50% 0%;
+}
+.deck-card {
+  transform: translate3d(
+    0,
+    calc(var(--depth) * -28px),
+    calc(var(--depth) * -70px)
+  );
+}
+@media (min-width: 768px) {
+  .deck[data-stack="side"] {
+    padding-top: 0;
+    padding-right: calc(var(--behind) * 3.7%);
+    perspective-origin: 0% 50%;
+  }
+  .deck[data-stack="side"] .deck-card {
+    transform: translate3d(
+      calc(var(--depth) * 8%),
+      0,
+      calc(var(--depth) * -90px)
+    );
+  }
+}
+
 /* ── Availability dot ──────────────────────────────── */
 @keyframes pulse-ring {
   0% {

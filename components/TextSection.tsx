@@ -9,9 +9,9 @@ export const TextSection = ({ eyebrow, body }: TextSectionBlock) => {
   }
 
   return (
-    <section className="grid gap-4 md:grid-cols-[240px_1fr] md:gap-12">
+    <section className="grid gap-4 text-center md:grid-cols-[240px_1fr] md:gap-12 md:text-left">
       <div>{eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}</div>
-      <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-foreground [&_a]:text-accent-vivid [&_a]:underline-offset-4 hover:[&_a]:underline">
+      <div className="mx-auto max-w-2xl space-y-4 text-lg leading-relaxed text-foreground md:mx-0 [&_a]:text-accent-vivid [&_a]:underline-offset-4 hover:[&_a]:underline">
         <PortableText value={body} />
       </div>
     </section>
