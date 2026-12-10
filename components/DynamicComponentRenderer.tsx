@@ -19,6 +19,7 @@ import { Grid } from "./Grid";
 import { HeroPanel } from "./HeroPanel";
 import { ImageWithDescription } from "./ImageWithDescription";
 import { NumberedSteps } from "./NumberedSteps";
+import { PhotoCards } from "./PhotoCards";
 import { ProjectBento } from "./ProjectBento";
 import { ProjectShowcase } from "./ProjectShowcase";
 import { ProjectSpotlight } from "./ProjectSpotlight";
@@ -69,6 +70,7 @@ const BLOCK_COMPONENTS: { [T in BlockType]: ComponentType<BlockOf<T>> } = {
   heroPanel: HeroPanel,
   imageWithDescription: ImageWithDescription,
   numberedSteps: NumberedSteps,
+  photoCards: PhotoCards,
   projectBento: ProjectBento,
   projectShowcase: ProjectShowcase,
   projectSpotlight: ProjectSpotlight,

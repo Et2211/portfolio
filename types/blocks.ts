@@ -55,6 +55,7 @@ export type ProjectShowcaseBlock = Omit<
   Resolved<Sanity.ProjectShowcase>,
   "projects"
 > & { projects?: FeaturedProject[] };
+export type PhotoCardsBlock = Resolved<Sanity.PhotoCards>;
 export type StrengthsSectionBlock = Resolved<Sanity.StrengthsSection>;
 export type ExperienceListBlock = Resolved<Sanity.ExperienceList>;
 export type SkillGroupsBlock = Resolved<Sanity.SkillGroups>;
@@ -84,6 +85,7 @@ export type DynamicComponentBlock =
   | CtaButtonBlock
   | CvDownloadBlock
   | ProjectShowcaseBlock
+  | PhotoCardsBlock
   | StrengthsSectionBlock
   | ExperienceListBlock
   | SkillGroupsBlock

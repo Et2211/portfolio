@@ -126,4 +126,24 @@ describe("DynamicComponentRenderer", () => {
     expect(html).toContain("2 of 2");
     expect(html).toContain("Pause rotation");
   });
+
+  it("renders photo cards", () => {
+    const html = renderToStaticMarkup(
+      <DynamicComponentRenderer
+        components={[
+          cta("first", "First"),
+          section("life", {
+            _key: "life",
+            _type: "photoCards",
+            heading: "Away from the keyboard",
+            items: [
+              { _key: "c1", title: "Active lifestyle", description: "Tennis." },
+            ],
+          }),
+        ]}
+      />,
+    );
+    expect(html).toContain("Away from the keyboard");
+    expect(html).toContain("Active lifestyle");
+  });
 });

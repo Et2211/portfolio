@@ -277,6 +277,7 @@ export type DynamicComponent = {
     | SanityKeyed<ProjectBento>
     | SanityKeyed<CvDownload>
     | SanityKeyed<ProjectShowcase>
+    | SanityKeyed<PhotoCards>
     | SanityKeyed<StrengthsSection>
     | SanityKeyed<ExperienceList>
     | SanityKeyed<SkillGroups>
@@ -1094,6 +1095,66 @@ export type ProjectShowcase = {
    * Shown one at a time, in order. A video, if set, plays in place of the screenshot (the screenshot is its poster).
    */
   projects?: Array<SanityKeyed<FeaturedProject>>;
+};
+
+export type PhotoCards = {
+  _type: "photoCards";
+  /**
+   * Eyebrow — `string`
+   *
+   *
+   */
+  eyebrow?: string;
+
+  /**
+   * Heading — `string`
+   *
+   *
+   */
+  heading?: string;
+
+  /**
+   * Intro — `text`
+   *
+   *
+   */
+  intro?: string;
+
+  /**
+   * Cards — `array`
+   *
+   * Works best with four.
+   */
+  items?: Array<SanityKeyed<PhotoCardItem>>;
+};
+
+export type PhotoCardItem = {
+  _type: "photoCardItem";
+  /**
+   * Photo — `image`
+   *
+   *
+   */
+  image?: {
+    _type: "image";
+    asset: SanityReference<SanityImageAsset>;
+    crop?: SanityImageCrop;
+    hotspot?: SanityImageHotspot;
+  };
+
+  /**
+   * Title — `string`
+   *
+   *
+   */
+  title?: string;
+
+  /**
+   * Description — `text`
+   *
+   *
+   */
+  description?: string;
 };
 
 export type StrengthsSection = {
