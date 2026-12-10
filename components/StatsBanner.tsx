@@ -3,6 +3,7 @@
 import { animate } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 
+import { SpotlightCard } from "@/components/atoms/SpotlightCard";
 import { useInView } from "@/hooks/useInView";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { formatCount, parseStatValue } from "@/lib/stats";
@@ -48,7 +49,7 @@ const AnimatedStat = ({ value }: { value: string }) => {
       ref={ref}
       data-count-up={canAnimate || undefined}
       data-counting={isCounting || undefined}
-      className="bg-linear-135 from-accent-vivid to-accent-vivid-2 text-gradient text-3xl font-bold tabular-nums sm:text-4xl"
+      className="text-3xl font-semibold tracking-tight text-foreground tabular-nums sm:text-4xl"
     >
       {/* If animating stops being allowed mid-count (e.g. reduced motion is
           switched on), show the real value, never a partial one. */}
@@ -62,15 +63,12 @@ const StatCard = ({
 }: {
   stat: NonNullable<StatsBannerBlock["stats"]>[number];
 }) => (
-  <div className="flex flex-col items-center gap-1 surface-muted px-4 py-8 text-center transition-[border-color,box-shadow,translate,scale] duration-300 ease-out-back hover:-translate-y-1 hover:scale-102 hover:border-accent-vivid/40 hover:shadow-glow-md">
+  <SpotlightCard className="flex flex-col items-center gap-1 rounded-2xl border border-border bg-card px-4 py-8 text-center">
     {stat.value && <AnimatedStat value={stat.value} />}
     {stat.label && (
-      <span className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-        {stat.label}
-      </span>
+      <span className="mt-1 text-sm text-muted-foreground">{stat.label}</span>
     )}
-    <div className="mt-3 accent-rule w-10" />
-  </div>
+  </SpotlightCard>
 );
 
 export const StatsBanner = ({ stats }: StatsBannerBlock) => {
@@ -79,7 +77,7 @@ export const StatsBanner = ({ stats }: StatsBannerBlock) => {
   }
 
   return (
-    <section className="py-4">
+    <section>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {stats.map((stat, idx) => (
           <StatCard key={stat._key ?? idx} stat={stat} />

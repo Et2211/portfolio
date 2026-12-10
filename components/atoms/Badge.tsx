@@ -2,20 +2,33 @@ import type { ReactNode } from "react";
 
 interface BadgeProps {
   children: ReactNode;
-  /** "tag" = compact project tag (no border). "skill" = larger skill pill (with border). */
+  /** "tag" = compact project tag. "skill" = larger skill pill (with border). */
   variant?: "tag" | "skill";
+  /** On a card that is dark in both themes. */
+  onDark?: boolean;
 }
 
-export const Badge = ({ children, variant = "tag" }: BadgeProps) => {
+export const Badge = ({
+  children,
+  variant = "tag",
+  onDark = false,
+}: BadgeProps) => {
+  if (onDark) {
+    return (
+      <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-xs text-zinc-300">
+        {children}
+      </span>
+    );
+  }
   if (variant === "skill") {
     return (
-      <span className="badge-shimmer rounded-full border border-zinc-300 bg-zinc-50 px-3 py-1 text-sm text-zinc-700 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-300">
+      <span className="rounded-full border border-border bg-card px-3 py-1 text-sm text-foreground">
         {children}
       </span>
     );
   }
   return (
-    <span className="badge-shimmer rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+    <span className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground">
       {children}
     </span>
   );

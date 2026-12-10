@@ -1,7 +1,6 @@
 import { PortableText } from "@portabletext/react";
 import { Github, Linkedin, Mail } from "lucide-react";
 
-import { SectionHeading } from "@/components/atoms/SectionHeading";
 import type { ContactSectionBlock } from "@/types/blocks";
 
 const iconMap = {
@@ -12,8 +11,9 @@ const iconMap = {
 
 type ContactType = keyof typeof iconMap;
 
-// Hover lift/glow and icon spin are CSS; Tailwind's `hover:` only applies on
-// devices that can hover, so touch screens don't get stuck in a hover state.
+// Hover colour is CSS; Tailwind's `hover:` only applies on devices that can
+// hover, so touch screens don't get stuck in a hover state. The footer is
+// dark in both themes, so these use fixed light-on-dark colours.
 const ContactLink = ({
   href,
   label,
@@ -24,17 +24,20 @@ const ContactLink = ({
   type: ContactType;
 }) => {
   const Icon = iconMap[type];
+  const primary = type === "email";
 
   return (
     <a
       href={href}
       target={type !== "email" ? "_blank" : undefined}
       rel="noopener noreferrer"
-      className="group flex items-center gap-2.5 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-600 transition-[color,border-color,box-shadow,translate] duration-300 ease-out-back hover:-translate-y-[3px] hover:border-accent-vivid hover:text-accent-vivid hover:shadow-glow-md dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-accent-vivid dark:hover:text-accent-vivid"
+      className={`flex items-center gap-2.5 rounded-xl px-5 py-3 text-sm font-medium transition-[opacity,border-color] duration-200 ${
+        primary
+          ? "bg-zinc-100 text-zinc-950 hover:opacity-90"
+          : "border border-white/15 text-zinc-100 hover:border-white/40"
+      }`}
     >
-      <span className="inline-flex flex-shrink-0 transition-[rotate,scale] duration-300 ease-out-back group-hover:scale-120 group-hover:rotate-12">
-        <Icon className="h-4 w-4" aria-hidden="true" />
-      </span>
+      <Icon className="h-4 w-4" aria-hidden="true" />
       {label}
     </a>
   );
@@ -48,28 +51,26 @@ export const ContactSection = ({
   linkedinUrl,
 }: ContactSectionBlock) => {
   return (
-    <section className="flex flex-col items-center gap-6 py-8 text-center">
+    <section id="contact" className="flex flex-col items-start gap-6 py-4">
       {heading && (
-        <SectionHeading align="center" className="mb-0">
+        <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
           {heading}
-        </SectionHeading>
+        </h2>
       )}
       {intro && intro.length > 0 && (
-        <div className="max-w-lg">
-          <div className="prose prose-sm max-w-none dark:prose-invert dark:[&_a]:text-zinc-300 dark:[&_p]:text-zinc-300">
-            <PortableText value={intro} />
-          </div>
+        <div className="max-w-xl space-y-2 text-base leading-relaxed text-zinc-300 [&_a]:underline">
+          <PortableText value={intro} />
         </div>
       )}
-      <div className="flex flex-wrap justify-center gap-4">
+      <div className="flex flex-wrap gap-3">
         {email && (
           <ContactLink href={`mailto:${email}`} label="Email" type="email" />
         )}
-        {githubUrl && (
-          <ContactLink href={githubUrl} label="GitHub" type="github" />
-        )}
         {linkedinUrl && (
           <ContactLink href={linkedinUrl} label="LinkedIn" type="linkedin" />
+        )}
+        {githubUrl && (
+          <ContactLink href={githubUrl} label="GitHub" type="github" />
         )}
       </div>
     </section>

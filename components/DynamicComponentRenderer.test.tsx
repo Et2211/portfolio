@@ -34,4 +34,67 @@ describe("DynamicComponentRenderer", () => {
     // Only the known blocks after the first get a reveal wrapper.
     expect(html.match(/class="scroll-reveal"/g)).toHaveLength(1);
   });
+
+  it("renders the redesign blocks", () => {
+    const html = renderToStaticMarkup(
+      <DynamicComponentRenderer
+        components={[
+          cta("first", "First"),
+          section("strengths", {
+            _key: "strengths",
+            _type: "strengthsSection",
+            heading: "What I bring",
+            items: [
+              {
+                _key: "s1",
+                icon: "users",
+                title: "Technical leadership",
+                description: "Leads the team.",
+              },
+            ],
+          }),
+          section("experience", {
+            _key: "experience",
+            _type: "experienceList",
+            variant: "detailed",
+            items: [
+              {
+                _key: "e1",
+                company: "The RAC",
+                period: "Jun 2023 to present",
+                roles: ["Senior Software Engineer"],
+                highlights: [
+                  { _key: "h1", label: "Delivery", text: "Shipped." },
+                ],
+                tech: "TypeScript",
+              },
+            ],
+          }),
+          section("skills", {
+            _key: "skills",
+            _type: "skillGroups",
+            groups: [
+              {
+                _key: "g1",
+                label: "AI tooling",
+                items: ["Claude Code", "MCP"],
+              },
+            ],
+          }),
+          section("steps", {
+            _key: "steps",
+            _type: "numberedSteps",
+            items: [
+              { _key: "t1", title: "Relays", description: "Hold the feed." },
+            ],
+          }),
+        ]}
+      />,
+    );
+    expect(html).toContain("Technical leadership");
+    expect(html).toContain("The RAC");
+    expect(html).toContain("<strong");
+    expect(html).toContain("Claude Code, MCP");
+    expect(html).toContain("01");
+  });
 });

@@ -11,13 +11,13 @@ export const CvDownload = ({
   }
 
   return (
-    <div className="my-4 flex justify-center">
+    <div className="flex justify-start">
       <a
         href={fileUrl}
         download
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/20"
+        className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-medium text-zinc-100 transition-colors hover:border-white/40"
       >
         <Download aria-hidden="true" size={16} />
         {label}

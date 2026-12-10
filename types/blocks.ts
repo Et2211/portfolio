@@ -31,8 +31,7 @@ export type TimelineBlock = Resolved<Sanity.Timeline>;
 export type ImageWithDescriptionBlock = Resolved<Sanity.ImageWithDescription>;
 export type CarouselBlock = Resolved<Sanity.Carousel>;
 export type SystemArchitectureBlock = Resolved<Sanity.SystemArchitecture>;
-/** `name` is rendered when present but isn't in the Studio schema yet. */
-export type HeroPanelBlock = Resolved<Sanity.HeroPanel> & { name?: string };
+export type HeroPanelBlock = Resolved<Sanity.HeroPanel>;
 export type SkillsBarBlock = Resolved<Sanity.SkillsBar>;
 export type SkillsGlobeBlock = Resolved<Sanity.SkillsGlobe>;
 export type FeaturedProjectsBlock = Resolved<Sanity.FeaturedProjects>;
@@ -49,6 +48,11 @@ export type CtaButtonBlock = Resolved<Sanity.CtaButton>;
 export type CvDownloadBlock = Resolved<Sanity.CvDownload> & {
   fileUrl?: string | null;
 };
+export type StrengthsSectionBlock = Resolved<Sanity.StrengthsSection>;
+export type ExperienceListBlock = Resolved<Sanity.ExperienceList>;
+export type SkillGroupsBlock = Resolved<Sanity.SkillGroups>;
+export type TextSectionBlock = Resolved<Sanity.TextSection>;
+export type NumberedStepsBlock = Resolved<Sanity.NumberedSteps>;
 export type GridLayoutBlock = Omit<Resolved<Sanity.GridLayout>, "items"> & {
   items?: DynamicComponentWithBuiltUrls[];
 };
@@ -72,6 +76,11 @@ export type DynamicComponentBlock =
   | FeatureAccordionBlock
   | CtaButtonBlock
   | CvDownloadBlock
+  | StrengthsSectionBlock
+  | ExperienceListBlock
+  | SkillGroupsBlock
+  | TextSectionBlock
+  | NumberedStepsBlock
   | GridLayoutBlock;
 
 /** A page-builder section: one block (enforced by Studio validation). */

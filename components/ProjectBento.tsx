@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/atoms/SectionHeading";
+import { SpotlightCard } from "@/components/atoms/SpotlightCard";
 import { ProjectCard } from "@/components/molecules/ProjectCard";
 import { ProjectFeature } from "@/components/molecules/ProjectFeature";
 import type { ProjectBentoBlock } from "@/types/blocks";
@@ -18,18 +19,18 @@ export const ProjectBento = ({ heading, projects }: ProjectBentoBlock) => {
   const [featured, ...rest] = projects;
 
   return (
-    <section className="py-4">
-      {heading && <SectionHeading>{heading}</SectionHeading>}
-      <div className="flex flex-col gap-4">
+    <section>
+      {heading && <SectionHeading eyebrow="Projects">{heading}</SectionHeading>}
+      <div className="flex flex-col gap-5">
         {/* Large featured card */}
-        <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-600">
-          <ProjectFeature project={featured} layout="compact" />
-        </div>
+        <SpotlightCard className="overflow-hidden rounded-2xl border border-border">
+          <ProjectFeature project={featured} layout="showcase" />
+        </SpotlightCard>
 
         {/* Smaller tiles */}
         {rest.length > 0 && (
           <div
-            className={`grid gap-4 ${TILE_COLUMNS[Math.min(rest.length, 3)]}`}
+            className={`grid gap-5 ${TILE_COLUMNS[Math.min(rest.length, 3)]}`}
           >
             {rest.map((project, idx) => (
               <ProjectCard

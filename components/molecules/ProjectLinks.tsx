@@ -6,6 +6,8 @@ interface ProjectLinksProps {
   githubUrl?: string;
   moreInfoUrl?: string;
   size?: "sm" | "xs";
+  /** On a card that is dark in both themes. */
+  onDark?: boolean;
   className?: string;
 }
 
@@ -14,6 +16,7 @@ export const ProjectLinks = ({
   githubUrl,
   moreInfoUrl,
   size = "sm",
+  onDark = false,
   className,
 }: ProjectLinksProps) => {
   const links = [
@@ -33,7 +36,10 @@ export const ProjectLinks = ({
           key={link.label}
           href={link.href}
           variant="text"
-          className={size === "xs" ? "text-xs" : "text-sm"}
+          className={cn(
+            size === "xs" ? "text-xs" : "text-sm",
+            onDark && "text-[#9aa3ff]",
+          )}
         >
           {link.label}
         </AppLink>

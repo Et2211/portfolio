@@ -38,6 +38,21 @@ export async function getFooter() {
   return footer ? buildImageUrls(footer) : null;
 }
 
+/** The CV file's URL, taken from the footer's CV block so there is one source. */
+export async function getCvUrl(): Promise<string | null> {
+  const footer = await getFooter();
+  for (const section of footer?.components ?? []) {
+    for (const block of section.component ?? []) {
+      // `fileUrl` is projected by the GROQ query, not part of the schema type.
+      const { _type, fileUrl } = block as { _type: string; fileUrl?: string };
+      if (_type === "cvDownload" && fileUrl) {
+        return fileUrl;
+      }
+    }
+  }
+  return null;
+}
+
 export type NavLink = { label: string; href: string };
 export type NavSection = { heading: string; links: NavLink[] };
 

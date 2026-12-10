@@ -50,7 +50,7 @@ export const DropdownMenu = ({ trigger, items }: DropdownMenuProps) => {
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-controls={panelId}
-        className="nav-underline inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="inline-flex items-center justify-center rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         {trigger}
         <ChevronDown
@@ -66,7 +66,7 @@ export const DropdownMenu = ({ trigger, items }: DropdownMenuProps) => {
         hidden={!isOpen}
         className="absolute top-full left-0 z-50 min-w-[200px] overflow-visible pt-1"
       >
-        <div className="rounded-md border bg-popover text-popover-foreground shadow-md">
+        <div className="rounded-xl border border-border bg-popover text-popover-foreground shadow-lg">
           <ul className="p-1">
             {items.map((item) => (
               <DropdownMenuItem

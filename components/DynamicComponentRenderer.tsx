@@ -12,20 +12,25 @@ import { Carousel } from "./Carousel";
 import { ContactSection } from "./ContactSection";
 import { CtaButton } from "./CtaButton";
 import { CvDownload } from "./CvDownload";
+import { ExperienceList } from "./ExperienceList";
 import { FeatureAccordion } from "./FeatureAccordion";
 import { FeaturedProjects } from "./FeaturedProjects";
 import { Grid } from "./Grid";
 import { HeroPanel } from "./HeroPanel";
 import { ImageWithDescription } from "./ImageWithDescription";
+import { NumberedSteps } from "./NumberedSteps";
 import { ProjectBento } from "./ProjectBento";
 import { ProjectSpotlight } from "./ProjectSpotlight";
 import { ScrollReveal } from "./ScrollReveal";
+import { SkillGroups } from "./SkillGroups";
 import { SkillsBar } from "./SkillsBar";
 import { SkillsGlobe } from "./SkillsGlobe";
 import { StatsBanner } from "./StatsBanner";
+import { StrengthsSection } from "./StrengthsSection";
 import { SystemArchitecture } from "./SystemArchitecture";
 import { TechStack } from "./TechStack";
 import { TestimonialsSection } from "./TestimonialsSection";
+import { TextSection } from "./TextSection";
 import { Timeline } from "./Timeline";
 
 type BlockType = DynamicComponentBlock["_type"];
@@ -56,19 +61,24 @@ const BLOCK_COMPONENTS: { [T in BlockType]: ComponentType<BlockOf<T>> } = {
   contactSection: ContactSection,
   ctaButton: CtaButton,
   cvDownload: CvDownload,
+  experienceList: ExperienceList,
   featureAccordion: FeatureAccordion,
   featuredProjects: FeaturedProjects,
   gridLayout: GridBlock,
   heroPanel: HeroPanel,
   imageWithDescription: ImageWithDescription,
+  numberedSteps: NumberedSteps,
   projectBento: ProjectBento,
   projectSpotlight: ProjectSpotlight,
+  skillGroups: SkillGroups,
   skillsBar: SkillsBar,
   skillsGlobe: SkillsGlobe,
   statsBanner: StatsBanner,
+  strengthsSection: StrengthsSection,
   systemArchitecture: SystemArchitecture,
   techStack: TechStack,
   testimonialsSection: TestimonialsSection,
+  textSection: TextSection,
   timeline: Timeline,
 };
 
@@ -89,17 +99,20 @@ const renderBlock = (block: DynamicComponentBlock) => {
 
 interface DynamicComponentRendererProps {
   components: DynamicComponentWithBuiltUrls[];
+  /** Vertical spacing between sections. */
+  className?: string;
 }
 
 export const DynamicComponentRenderer = ({
   components,
+  className = "space-y-20 md:space-y-28",
 }: DynamicComponentRendererProps) => {
   if (!components?.length) {
     return null;
   }
 
   return (
-    <div className="space-y-12">
+    <div className={className}>
       {components.map((section, index) => {
         // Studio validation allows exactly one block per section.
         const block = section.component?.[0];

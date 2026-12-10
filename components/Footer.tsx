@@ -9,9 +9,12 @@ export const Footer = async () => {
   }
 
   return (
-    <footer className="dark mt-16 bg-zinc-900 dark:bg-zinc-950">
-      <div className="container mx-auto py-12">
-        <DynamicComponentRenderer components={components} />
+    <footer className="dark mt-24 bg-[#0e1116] text-zinc-100">
+      <div className="container mx-auto py-20">
+        <DynamicComponentRenderer
+          components={components}
+          className="space-y-6"
+        />
       </div>
     </footer>
   );
