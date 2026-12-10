@@ -9,6 +9,9 @@
 const BLOCK_FIELDS = /* groq */ `
   ...,
   _type == "cvDownload" => { "fileUrl": file.asset->url },
+  _type == "projectShowcase" => {
+    projects[]{ ..., "videoUrl": video.asset->url }
+  },
   defined(items) => {
     items[]{
       ...,

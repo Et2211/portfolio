@@ -17,7 +17,10 @@ export type Resolved<T> = WithBuiltImages<T> & { _key?: string };
 export type TimelineItemData = Resolved<Sanity.TimelineItem>;
 export type SkillItem = Resolved<Sanity.SkillItem>;
 export type SkillGlobeItem = Resolved<Sanity.SkillGlobeItem>;
-export type FeaturedProject = Resolved<Sanity.FeaturedProject>;
+/** `videoUrl` is projected by the GROQ query (`"videoUrl": video.asset->url`). */
+export type FeaturedProject = Resolved<Sanity.FeaturedProject> & {
+  videoUrl?: string | null;
+};
 export type StatItem = Resolved<Sanity.StatItem>;
 export type AboutLink = Resolved<Sanity.AboutLink>;
 export type TestimonialItem = Resolved<Sanity.TestimonialItem>;
@@ -48,6 +51,10 @@ export type CtaButtonBlock = Resolved<Sanity.CtaButton>;
 export type CvDownloadBlock = Resolved<Sanity.CvDownload> & {
   fileUrl?: string | null;
 };
+export type ProjectShowcaseBlock = Omit<
+  Resolved<Sanity.ProjectShowcase>,
+  "projects"
+> & { projects?: FeaturedProject[] };
 export type StrengthsSectionBlock = Resolved<Sanity.StrengthsSection>;
 export type ExperienceListBlock = Resolved<Sanity.ExperienceList>;
 export type SkillGroupsBlock = Resolved<Sanity.SkillGroups>;
@@ -76,6 +83,7 @@ export type DynamicComponentBlock =
   | FeatureAccordionBlock
   | CtaButtonBlock
   | CvDownloadBlock
+  | ProjectShowcaseBlock
   | StrengthsSectionBlock
   | ExperienceListBlock
   | SkillGroupsBlock

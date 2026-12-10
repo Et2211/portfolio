@@ -356,6 +356,18 @@
   }
 }
 
+/* ── Project showcase progress ring ────────────────── */
+@keyframes ring-fill {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.ring-progress {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ring-fill var(--dur, 8s) linear forwards;
+}
+
 /* ── Availability dot ──────────────────────────────── */
 @keyframes pulse-ring {
   0% {

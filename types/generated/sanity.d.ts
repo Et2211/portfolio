@@ -276,6 +276,7 @@ export type DynamicComponent = {
     | SanityKeyed<ProjectSpotlight>
     | SanityKeyed<ProjectBento>
     | SanityKeyed<CvDownload>
+    | SanityKeyed<ProjectShowcase>
     | SanityKeyed<StrengthsSection>
     | SanityKeyed<ExperienceList>
     | SanityKeyed<SkillGroups>
@@ -684,6 +685,20 @@ export type FeaturedProject = {
   githubUrl?: string;
 
   /**
+   * Demo Video — `file`
+   *
+   * A short silent loop of the app (a few MB at most). Used by the Project Showcase; the screenshot is its poster.
+   */
+  video?: { _type: "file"; asset: SanityReference<any> };
+
+  /**
+   * Spotlight Seconds — `number`
+   *
+   * Overrides the showcase default for this project. Leave blank to use the default.
+   */
+  spotlightSeconds?: number;
+
+  /**
    * Featured Visual — `string`
    *
    * Only used when this is the featured (first) project in a Project Bento.
@@ -1048,6 +1063,30 @@ export type CvDownload = {
    * Upload a PDF of your CV.
    */
   file?: { _type: "file"; asset: SanityReference<any> };
+};
+
+export type ProjectShowcase = {
+  _type: "projectShowcase";
+  /**
+   * Heading — `string`
+   *
+   *
+   */
+  heading?: string;
+
+  /**
+   * Seconds per project — `number`
+   *
+   * How long each project stays in the spotlight before the next one. A project can override this.
+   */
+  defaultSeconds?: number;
+
+  /**
+   * Projects — `array`
+   *
+   * Shown one at a time, in order. A video, if set, plays in place of the screenshot (the screenshot is its poster).
+   */
+  projects?: Array<SanityKeyed<FeaturedProject>>;
 };
 
 export type StrengthsSection = {

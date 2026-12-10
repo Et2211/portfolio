@@ -97,4 +97,33 @@ describe("DynamicComponentRenderer", () => {
     expect(html).toContain("Claude Code, MCP");
     expect(html).toContain("01");
   });
+
+  it("renders every project in the showcase, with the first in the spotlight", () => {
+    const html = renderToStaticMarkup(
+      <DynamicComponentRenderer
+        components={[
+          cta("first", "First"),
+          section("showcase", {
+            _key: "showcase",
+            _type: "projectShowcase",
+            heading: "Things I build",
+            defaultSeconds: 8,
+            projects: [
+              {
+                _key: "p1",
+                title: "Speed Trace",
+                videoUrl: "https://cdn.example/a.webm",
+              },
+              { _key: "p2", title: "Tennis Scorer" },
+            ],
+          }),
+        ]}
+      />,
+    );
+    expect(html).toContain("Speed Trace");
+    expect(html).toContain("Tennis Scorer");
+    expect(html).toContain("<video");
+    expect(html).toContain("2 of 2");
+    expect(html).toContain("Pause rotation");
+  });
 });

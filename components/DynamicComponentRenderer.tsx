@@ -20,6 +20,7 @@ import { HeroPanel } from "./HeroPanel";
 import { ImageWithDescription } from "./ImageWithDescription";
 import { NumberedSteps } from "./NumberedSteps";
 import { ProjectBento } from "./ProjectBento";
+import { ProjectShowcase } from "./ProjectShowcase";
 import { ProjectSpotlight } from "./ProjectSpotlight";
 import { ScrollReveal } from "./ScrollReveal";
 import { SkillGroups } from "./SkillGroups";
@@ -69,6 +70,7 @@ const BLOCK_COMPONENTS: { [T in BlockType]: ComponentType<BlockOf<T>> } = {
   imageWithDescription: ImageWithDescription,
   numberedSteps: NumberedSteps,
   projectBento: ProjectBento,
+  projectShowcase: ProjectShowcase,
   projectSpotlight: ProjectSpotlight,
   skillGroups: SkillGroups,
   skillsBar: SkillsBar,
