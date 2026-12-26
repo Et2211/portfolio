@@ -98,6 +98,36 @@ export interface Footer extends SanityDocument {
   components?: Array<SanityKeyed<DynamicComponent>>;
 }
 
+/**
+ * Site Settings
+ *
+ *
+ */
+export interface SiteSettings extends SanityDocument {
+  _type: "siteSettings";
+
+  /**
+   * Brand Name — `string`
+   *
+   * Shown top left in the navigation bar.
+   */
+  brandName?: string;
+
+  /**
+   * Site Title — `string`
+   *
+   * Browser tab title. Pages show as "Page heading | Site title".
+   */
+  siteTitle?: string;
+
+  /**
+   * Description — `text`
+   *
+   * Used by search engines and link previews.
+   */
+  description?: string;
+}
+
 export type NavGroup = {
   _type: "navGroup";
   /**
@@ -1418,4 +1448,4 @@ export type StepItem = {
   description?: string;
 };
 
-export type Documents = Navigation | Page | Footer;
+export type Documents = Navigation | Page | Footer | SiteSettings;

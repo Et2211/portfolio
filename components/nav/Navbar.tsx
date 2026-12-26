@@ -2,7 +2,7 @@ import Link from "next/link";
 import React from "react";
 
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { getCvUrl, getNavigation } from "@/lib/content";
+import { getCvUrl, getNavigation, getSiteSettings } from "@/lib/content";
 import type { NavSection } from "@/lib/content";
 
 import { DropdownMenu } from "./DropdownMenu";
@@ -23,6 +23,7 @@ const loadNavigation = async (): Promise<NavSection[]> => {
 export const Navbar = async (): Promise<React.ReactElement> => {
   const sections = await loadNavigation();
   const cvUrl = await getCvUrl().catch(() => null);
+  const { brandName } = await getSiteSettings();
   return (
     <nav className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="container mx-auto px-4">
@@ -32,7 +33,7 @@ export const Navbar = async (): Promise<React.ReactElement> => {
             href="/"
             className="text-base font-semibold tracking-tight text-foreground transition-colors hover:text-muted-foreground"
           >
-            Etienne Sharkey
+            {brandName}
           </Link>
 
           {/* Desktop nav */}

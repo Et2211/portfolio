@@ -1,7 +1,7 @@
 // Cache tags shared by the cached fetchers (lib/content.ts) and the Sanity
 // webhook (app/api/revalidate), so the two can't drift apart.
 
-/** Content shown on every page: navigation and footer. */
+/** Content shown on every page: site settings, navigation and footer. */
 export const GLOBAL_TAG = "sanity:global";
 
 /** Every CMS page (and every URL that was looked up and found no page). */
@@ -22,6 +22,7 @@ export function tagsToRevalidate(documentType: string | undefined): string[] {
       return [PAGES_TAG, GLOBAL_TAG];
     case "navigation":
     case "footer":
+    case "siteSettings":
       return [GLOBAL_TAG];
     default:
       return [];

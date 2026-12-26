@@ -26,6 +26,10 @@ npm run dev                  # http://localhost:3000
 The Sanity Studio lives in a sibling repo, `../studio-portfolio`.
 `npm run dev:all` runs the site and the Studio together.
 
+The same code also runs the freelance site, from a separate Sanity project. Put
+its `SANITY_PROJECT_ID` and `SANITY_DATASET` in `.env.freelance.local`, then use
+`npm run dev:freelance` (or `npm run dev:all:freelance` with the Studio).
+
 ## How it works
 
 ```

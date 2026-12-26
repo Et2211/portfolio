@@ -8,6 +8,7 @@ import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/nav/Navbar";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
+import { getSiteSettings } from "@/lib/content";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,20 +20,23 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "Portfolio",
-    template: "%s | Portfolio",
-  },
-  description: "My personal portfolio website",
-  openGraph: {
-    type: "website",
-    siteName: "Portfolio",
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { siteTitle, description } = await getSiteSettings();
+  return {
+    title: {
+      default: siteTitle,
+      template: `%s | ${siteTitle}`,
+    },
+    description,
+    openGraph: {
+      type: "website",
+      siteName: siteTitle,
+    },
+    twitter: {
+      card: "summary_large_image",
+    },
+  };
+}
 
 const THEME_INIT_SCRIPT = `(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}})()`;
 
