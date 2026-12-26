@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "dev:all": "concurrently \"npm run dev\" \"npm --prefix ../studio-portfolio run dev\"",
+    "dev:freelance": "node scripts/dev-freelance.mjs",
+    "dev:all:freelance": "concurrently \"npm run dev:freelance\" \"npm --prefix ../studio-portfolio run dev\"",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

@@ -58,6 +58,12 @@ export const FOOTER_QUERY = /* groq */ `*[_type == "footer"][0]{
   components[]${SECTIONS_PROJECTION}
 }`;
 
+export const SITE_SETTINGS_QUERY = /* groq */ `*[_type == "siteSettings"][0]{
+  brandName,
+  siteTitle,
+  description
+}`;
+
 /** Navigation groups, already shaped as `{ heading, links: [{ label, href }] }`. */
 export const NAVIGATION_QUERY = /* groq */ `*[_type == "navigation"][0].navGroups[]{
   "heading": navHeader,

@@ -65,7 +65,11 @@ export default async function CmsPage({ params }: PageProps) {
 export async function generateStaticParams() {
   try {
     const urls = await getPageUrls();
-    return urls.map((url) => ({ slug: urlToSlug(url) }));
+    // Cache Components fails the build on an empty list, which a new dataset
+    // would give. Prerender the home URL so it can still be deployed.
+    return (urls.length ? urls : ["/"]).map((url) => ({
+      slug: urlToSlug(url),
+    }));
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     // eslint-disable-next-line no-console
